@@ -1,0 +1,665 @@
+/* --- RESET & VARIABLES --- */
+:root {
+  --primary-blue: #0b132b; /* Biru Gelap Background */
+  --secondary-blue: #1c2541;
+  --accent-orange: #ffb703; /* Warna Kuning/Oranye Utama */
+  --accent-hover: #fb8500;
+  --text-dark: #333;
+  --text-light: #fff;
+  --section-gap: 100px;
+  --nav-height: 80px; /* Variabel tinggi navbar agar konsisten */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background-color: #fff;
+  color: var(--text-dark);
+}
+ul {
+  list-style: none;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Container Standar (Untuk konten body) */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-padding {
+  padding: 80px 0;
+}
+.bg-light {
+  background-color: #fff;
+}
+.text-center {
+  text-align: center;
+}
+
+/* --- NAVBAR FIXED --- */
+.navbar {
+  background-color: rgba(11, 19, 43, 0.95);
+  height: var(--nav-height);
+  width: 100%;
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 2px solid var(--accent-orange);
+  display: flex; /* Flexbox untuk menata isi navbar */
+  align-items: center; /* Vertikal center */
+}
+
+/* Container khusus Navbar */
+.nav-container {
+  /* Menggunakan lebar 92% dan max-width 1350px agar lebih lebar dari konten isi (1200px)
+       tapi tidak mepet ujung layar */
+  width: 92%;
+  max-width: 1350px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%; /* Penting: agar isi navbar memenuhi tinggi 80px */
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 50px;
+  object-fit: contain;
+}
+
+/* --- NAV LINKS & DROPDOWN FIX --- */
+.nav-links {
+  display: flex;
+  gap: 30px;
+  height: 100%; /* Nav links memenuhi tinggi navbar */
+  align-items: center;
+}
+
+.nav-links li {
+  height: 100%; /* Setiap item menu memenuhi tinggi navbar */
+  display: flex;
+  align-items: center; /* Teks di tengah secara vertikal */
+  position: relative; /* Untuk patokan dropdown absolute */
+}
+
+.nav-links a {
+  color: var(--text-light);
+  font-size: 1rem;
+  font-weight: 500;
+  transition: 0.3s;
+  padding: 0 10px; /* Area klik menyamping sedikit lebih luas */
+}
+
+.nav-links a:hover {
+  color: var(--accent-orange);
+}
+
+/* Dropdown Wrapper */
+.dropdown {
+  cursor: pointer;
+}
+
+/* Dropdown Menu Box */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #fff;
+  min-width: 240px;
+  /* Top 100% artinya pas di bawah garis navbar (80px), TANPA CELAH */
+  top: 100%;
+  left: 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  border-radius: 0 0 8px 8px; /* Rounding hanya di bawah */
+  overflow: hidden;
+  border-top: 3px solid var(--accent-orange);
+  flex-direction: column;
+  z-index: 999;
+}
+
+/* Animasi Muncul Dropdown */
+.dropdown:hover .dropdown-content {
+  display: flex;
+  animation: slideDown 0.3s ease forwards;
+}
+
+.dropdown-content li {
+  height: auto; /* Reset tinggi untuk item dropdown */
+  width: 100%;
+  display: block;
+  border-bottom: 1px solid #eee;
+}
+
+.dropdown-content li:last-child {
+  border-bottom: none;
+}
+
+.dropdown-content li a {
+  color: var(--text-dark);
+  padding: 15px 20px;
+  display: block;
+  font-size: 0.95rem;
+  transition: 0.2s;
+}
+
+.dropdown-content li a:hover {
+  background-color: #fff8e1; /* Warna background kuning tipis saat hover */
+  color: var(--accent-orange);
+  padding-left: 25px;
+}
+
+/* Burger Menu (Hidden di Desktop) */
+.burger {
+  display: none;
+  color: #fff;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+  background-image: url("assets/Base.png");
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  color: var(--text-light);
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(11, 19, 43, 0.7);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--accent-orange);
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 40px;
+}
+
+.btn-cta {
+  background-color: var(--accent-orange);
+  color: #fff;
+  padding: 15px 40px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: 0.3s;
+}
+.btn-cta:hover {
+  background-color: var(--accent-hover);
+  transform: scale(1.05);
+}
+
+/* --- ABOUT SECTION --- */
+.about-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+.about-text {
+  flex: 1;
+  text-align: justify;
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+.highlight {
+  color: var(--accent-orange);
+  font-weight: bold;
+}
+.visi-highlight {
+  color: #444;
+  margin-top: 25px;
+  display: block;
+  font-style: italic;
+  background: #fdfdfd;
+  padding: 20px;
+  border-left: 5px solid var(--accent-orange);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+.about-image {
+  flex: 1;
+  text-align: center;
+}
+.about-image img {
+  max-width: 100%;
+  height: auto;
+  drop-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* --- LAYANAN & KELAS --- */
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.section-header h3 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+#layanan-info h3,
+#kelas h3 {
+  color: var(--accent-orange);
+}
+#layanan-info p,
+#kelas p {
+  color: #666;
+  font-size: 1.1rem;
+}
+.divider {
+  width: 100px;
+  height: 4px;
+  background: var(--accent-orange);
+  margin: 25px auto;
+  border-radius: 2px;
+}
+
+.sub-title {
+  text-align: center;
+  color: var(--accent-orange);
+  margin-bottom: 40px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  font-size: 1.2rem;
+}
+
+/* Jarak Tambahan Antar Seksi Layanan */
+.mt-large {
+  margin-top: var(--section-gap);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+/* CARDS */
+.card {
+  background: #fff;
+  border: 2px solid var(--accent-orange);
+  border-radius: 15px;
+  padding: 40px 25px;
+  text-align: center;
+  transition: 0.3s;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* Center content */
+}
+.card:hover {
+  box-shadow: 0 15px 30px rgba(255, 183, 3, 0.3);
+  transform: translateY(-8px);
+}
+.icon-box {
+  font-size: 3rem;
+  color: #2a9d8f;
+  margin-bottom: 20px;
+}
+.card h5 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--primary-blue);
+}
+.small-desc {
+  font-size: 0.95rem;
+  color: #777;
+}
+
+/* --- KOLEKSI SECTION --- */
+.koleksi-frame {
+  display: inline-block;
+  padding: 10px;
+  border: 2px dashed var(--accent-orange); /* Variasi border frame */
+  border-radius: 25px;
+  margin-bottom: 30px;
+}
+.img-koleksi {
+  width: 100%;
+  max-width: 900px;
+  border-radius: 15px;
+  display: block;
+}
+.koleksi-desc {
+  max-width: 800px;
+  margin: 0 auto;
+  color: var(--accent-orange);
+  font-weight: 500;
+  font-size: 1.2rem;
+  line-height: 1.8;
+}
+
+/* --- KELAS SPECIFIC --- */
+.class-card {
+  justify-content: space-between;
+}
+.class-card h4 {
+  color: var(--accent-orange);
+  margin: 20px 0;
+  font-size: 1.4rem;
+}
+.class-card p {
+  color: #888;
+  font-size: 1rem;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+.icon-large {
+  font-size: 4.5rem;
+  color: var(--accent-orange);
+  margin-bottom: 15px;
+}
+.btn-select {
+  background-color: var(--accent-orange);
+  color: #fff;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-weight: 700;
+  margin-top: auto;
+  display: inline-block;
+  transition: 0.3s;
+}
+.btn-select:hover {
+  background-color: var(--primary-blue);
+  color: var(--accent-orange);
+}
+
+/* --- PENDAFTARAN FORM --- */
+.pendaftaran-bg {
+  background-image: url("assets/Base.png");
+  background-attachment: fixed;
+  background-size: cover;
+}
+.form-container {
+  display: flex;
+  max-width: 950px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border: 2px solid var(--accent-orange);
+}
+.form-left {
+  background-color: var(--primary-blue);
+  width: 40%;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: var(--accent-orange);
+}
+.form-left h3 {
+  margin-bottom: 25px;
+  letter-spacing: 2px;
+  line-height: 1.5;
+  font-size: 1.5rem;
+}
+.form-logo {
+  width: 140px;
+  height: auto;
+}
+.form-right {
+  width: 60%;
+  padding: 50px;
+  background: #fff;
+}
+.form-title {
+  margin-bottom: 25px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #333;
+}
+.form-group {
+  margin-bottom: 20px;
+}
+.form-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: #555;
+}
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+.form-group input:focus {
+  outline: 1px solid var(--accent-orange);
+  border-color: var(--accent-orange);
+}
+.btn-submit {
+  width: 100%;
+  background-color: var(--accent-orange);
+  color: #fff;
+  border: none;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+  font-size: 1.1rem;
+  transition: 0.3s;
+}
+.btn-submit:hover {
+  background-color: #e0a100;
+}
+
+/* --- FOOTER FIXED (Warna Biru Gelap) --- */
+footer {
+  background-color: var(
+    --primary-blue
+  ); /* Latar belakang biru gelap sesuai tema */
+  color: #fff;
+  padding: 60px 0 30px;
+  border-top: 5px solid var(--accent-orange);
+}
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+.footer-col h5 {
+  color: var(--accent-orange);
+  margin-bottom: 25px;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+}
+.footer-col p {
+  color: #e0e0e0;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.footer-col i {
+  width: 25px;
+  color: var(--accent-orange);
+}
+.social-icons a {
+  margin-right: 20px;
+  color: #fff;
+  font-size: 1.5rem;
+  transition: 0.3s;
+}
+.social-icons a:hover {
+  color: var(--accent-orange);
+  transform: translateY(-3px);
+  display: inline-block;
+}
+
+/* Animasi Dropdown */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- RESPONSIVE MOBILE & HAMBURGER LOGIC --- */
+@media (max-width: 900px) {
+  .nav-container {
+    width: 90%;
+    padding: 0 20px;
+  }
+
+  /* Burger Menu Tampil */
+  .burger {
+    display: block;
+    cursor: pointer;
+    z-index: 1001; /* Di atas menu slide */
+  }
+
+  /* Ubah tampilan Nav Links untuk Mobile (Slide dari kanan) */
+  .nav-links {
+    position: fixed;
+    right: 0px;
+    height: calc(100vh - 80px); /* Full height dikurangi tinggi navbar */
+    top: 80px; /* Muncul tepat di bawah navbar */
+    background-color: var(--primary-blue); /* Background Biru Gelap */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* Mulai dari atas */
+    width: 60%; /* Lebar menu mobile */
+    transform: translateX(100%); /* Sembunyikan ke kanan layar */
+    transition: transform 0.4s ease-in-out;
+    padding-top: 40px;
+    gap: 0; /* Reset gap flex */
+    border-left: 2px solid var(--accent-orange);
+  }
+
+  /* Style Item Menu di Mobile */
+  .nav-links li {
+    width: 100%;
+    text-align: center;
+    opacity: 0; /* Efek fade in nanti via JS */
+    height: auto;
+    margin-bottom: 20px;
+  }
+
+  .nav-links a {
+    font-size: 1.2rem;
+    display: block;
+    padding: 15px;
+    color: #fff;
+  }
+
+  /* Dropdown di Mobile */
+  .dropdown-content {
+    position: static; /* Tidak absolute lagi */
+    background-color: var(--secondary-blue);
+    box-shadow: none;
+    width: 100%;
+    display: none; /* Default hidden */
+    border-top: none;
+    border-left: 3px solid var(--accent-orange);
+  }
+
+  .dropdown:hover .dropdown-content {
+    display: block; /* Tampilkan saat di-hover/klik di mobile */
+    animation: none;
+  }
+
+  .dropdown-content li a {
+    padding: 15px;
+    font-size: 1rem;
+  }
+
+  /* KELAS AKTIF (Diaktifkan via Javascript) */
+  .nav-active {
+    transform: translateX(0%); /* Geser masuk ke layar */
+  }
+
+  /* Animasi Link Fade In */
+  @keyframes navLinkFade {
+    from {
+      opacity: 0;
+      transform: translateX(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Penyesuaian Layout Lain */
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+  .about-wrapper {
+    flex-direction: column;
+    gap: 30px;
+  }
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .form-container {
+    flex-direction: column;
+  }
+  .form-left,
+  .form-right {
+    width: 100%;
+    padding: 30px;
+  }
+  .footer-content {
+    flex-direction: column;
+  }
+}
